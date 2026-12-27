@@ -1,0 +1,5 @@
+import { BookOpen, Flame, Star } from 'lucide-react'
+export default function FriendStatsPage({ friend, onBook }) {
+  if (!friend) return null
+  return <section className="screen-panel friend-stats-screen"><div className="friend-profile-hero"><span className="friend-avatar friend-avatar-large">{friend.pawn}</span><div><span className="eyebrow">READING CLUB MEMBER</span><h1>{friend.name}</h1><small>Part of The Chapter Chasers</small></div></div><div className="friend-stat-grid"><div><BookOpen size={19} /><b>{friend.booksRead}</b><span>books finished</span></div><div><Flame size={19} /><b>{friend.streak} days</b><span>reading streak</span></div><div><Star size={19} /><b>{friend.favoriteGenre}</b><span>favorite genre</span></div></div><div className="friend-current-book"><span className="eyebrow">READING TODAY</span><h2>{friend.currentBook}</h2><p>{friend.pagesToday} pages read today · rated {friend.rating}/5</p><button className="text-action" onClick={() => onBook(friend.currentBook)}>Find this book in Discover <span>→</span></button></div><p className="fine-print">Shared reading stats only. Your friend’s private account details aren’t shown.</p></section>
+}
